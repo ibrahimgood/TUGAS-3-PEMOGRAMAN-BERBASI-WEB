@@ -1,0 +1,74 @@
+<div class="card mb-4">
+    <h4 class="mb-2" style="font-weight: 700; color: var(--gunmetal);">Input Delivery Order Baru</h4>
+    <p class="text-muted mb-4" style="font-size: 14px;">Masukkan detail pengiriman untuk membuat nomor Delivery Order (DO) baru secara otomatis.</p>
+    
+    <form @submit.prevent="submitForm">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">Nomor DO (Otomatis)</label>
+                    <input type="text" v-model="formDO.noDO" disabled class="form-control" style="background-color: var(--platinum); font-weight: 600;">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">Tanggal Kirim</label>
+                    <input type="date" v-model="formDO.tanggalKirim" required class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">Nama Penerima</label>
+                    <input type="text" v-model="formDO.nama" placeholder="Nama lengkap mahasiswa" required class="form-control">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">NIM Penerima</label>
+                    <input type="text" v-model="formDO.nim" placeholder="Nomor Induk Mahasiswa" required class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">Ekspedisi</label>
+                    <select v-model="formDO.ekspedisi" required class="form-control">
+                        <option value="" disabled>Pilih Ekspedisi</option>
+                        <option v-for="exp in ekspedisi" :key="exp.kode" :value="exp.kode">
+                            {{ exp.nama }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">Paket Bahan Ajar</label>
+                    <select v-model="formDO.paket" required class="form-control">
+                        <option value="" disabled>Pilih Paket</option>
+                        <option v-for="pkg in paket" :key="pkg.kode" :value="pkg.kode">
+                            {{ pkg.kode }} - {{ pkg.nama }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">Total Harga (Otomatis)</label>
+                    <input type="text" :value="formDO.total ? $filters.currency(formDO.total) : 'Rp 0'" disabled class="form-control" style="background-color: var(--platinum); font-weight: 600;">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3" style="min-width: 150px; justify-content: center; font-weight: 600; height: 42px; display: inline-flex; align-items: center;">
+            Simpan Delivery
+        </button>
+    </form>
+</div>

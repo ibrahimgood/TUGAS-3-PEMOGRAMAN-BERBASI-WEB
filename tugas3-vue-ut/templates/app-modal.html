@@ -1,0 +1,21 @@
+<div class="modal" :class="{ 'd-block': visible }" style="background: rgba(0, 0, 0, 0.5); z-index: 1050;" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+    <div class="modal-content" style="border-radius: 12px; border: none; padding: 24px;">
+      <div class="modal-header border-0 p-0 mb-3 justify-content-between align-items-center">
+        <h5 class="modal-title" style="font-weight: 700; color: var(--gunmetal);">{{ title }}</h5>
+        <button type="button" class="btn-close" @click="close" aria-label="Close" style="font-size: 14px;"></button>
+      </div>
+      <div class="modal-body border-0 p-0 text-center mb-4">
+        <div v-if="type === 'success'" style="font-size: 48px; color: var(--success); margin-bottom: 12px; line-height: 1;">✓</div>
+        <div v-if="type === 'confirm'" style="font-size: 48px; color: var(--danger); margin-bottom: 12px; line-height: 1;">⚠️</div>
+        <p class="text-muted mb-0" style="font-size: 14.5px; line-height: 1.5;">{{ message }}</p>
+      </div>
+      <div class="modal-footer border-0 p-0 justify-content-center gap-2">
+        <button v-if="type === 'confirm'" type="button" class="btn btn-secondary" @click="close" style="min-width: 100px; font-weight: 600; justify-content: center;">Batal</button>
+        <button type="button" class="btn" :class="type === 'confirm' ? 'btn-danger' : 'btn-success'" @click="confirm" style="min-width: 100px; font-weight: 600; justify-content: center;">
+          {{ type === 'confirm' ? 'Hapus' : 'OK' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
